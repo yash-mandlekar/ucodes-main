@@ -1,0 +1,156 @@
+/* ============================================
+   Deep Navy Blue Theme - Based on #0D3A66
+   Professional & Sophisticated
+   ============================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 208 78% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 208 78% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 208 78% 15%;
+    --primary: 208 78% 23%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 208 78% 95%;
+    --secondary-foreground: 208 78% 15%;
+    --muted: 208 78% 95%;
+    --muted-foreground: 208 78% 35%;
+    --accent: 208 78% 95%;
+    --accent-foreground: 208 78% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 208 78% 85%;
+    --input: 208 78% 85%;
+    --ring: 208 78% 23%;
+    --radius: 0.5rem;
+    --chart-1: 208 78% 23%;
+    --chart-2: 208 78% 40%;
+    --chart-3: 208 78% 60%;
+    --chart-4: 195 65% 50%;
+    --chart-5: 220 70% 55%;
+  }
+  .dark {
+    --background: 208 78% 8%;
+    --foreground: 208 78% 92%;
+    --card: 208 78% 8%;
+    --card-foreground: 208 78% 92%;
+    --popover: 208 78% 8%;
+    --popover-foreground: 208 78% 92%;
+    --primary: 208 78% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 208 78% 15%;
+    --secondary-foreground: 208 78% 92%;
+    --muted: 208 78% 15%;
+    --muted-foreground: 208 78% 70%;
+    --accent: 208 78% 15%;
+    --accent-foreground: 208 78% 92%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 208 78% 92%;
+    --border: 208 78% 15%;
+    --input: 208 78% 15%;
+    --ring: 208 78% 45%;
+    --chart-1: 208 78% 45%;
+    --chart-2: 208 78% 60%;
+    --chart-3: 208 78% 75%;
+    --chart-4: 195 65% 50%;
+    --chart-5: 220 70% 55%;
+  }
+}
+
+.skill-card:hover {
+  @apply -translate-y-2;
+  box-shadow: 0 0 0.2rem 0.2rem hsl(var(--secondary));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.nav-btn {
+  @apply hover:bg-neutral-600/10 rounded-full duration-300;
+}
+.nav-icon {
+  @apply size-5;
+}
+
+.nav-btn:hover .nav-icon {
+  @apply size-6 duration-300;
+}
+
+@keyframes moveUpFadeIn {
+  0% {
+    transform: translateY(20px) translateX(-50%);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-10px) translateX(-50%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+}
+
+@keyframes moveDownFadeOut {
+  0% {
+    transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px) translateX(-50%);
+    opacity: 0;
+  }
+}
+
+.navbar-hide {
+  animation: moveDownFadeOut 500ms ease forwards;
+}
+
+.navbar-animate {
+  animation: moveUpFadeIn 500ms ease forwards 0.5s;
+}
+
+.btn-primary {
+  @apply bg-primary shadow-sm text-white duration-300 hover:shadow-lg p-2 rounded-lg w-32 text-center;
+}
+.btn-outline {
+  @apply bg-transparent border duration-300 shadow-sm hover:bg-primary/20 shadow-blue-900 p-2 rounded-lg w-32 text-center;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--primary));
+  border-radius: 10px;
+  border: 2px solid hsl(var(--background));
+}
